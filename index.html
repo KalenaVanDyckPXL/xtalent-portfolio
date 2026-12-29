@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operatie Patiënt Zero – X-Talent portfolio Kalena Van Dyck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<div class="hud">
+  <div class="brand">⚕ Operatie <span>Patiënt Zero</span> <small style="color:var(--dim);font-weight:500">· X-Talent Kalena Van Dyck</small></div>
+  <div class="health stat">System health <span class="bar"><i id="hp"></i></span></div>
+  <div class="ecg stat" title="Hartmonitor: hoe dichter bij de rand, hoe sneller">Hartslag <span style="display:flex;gap:8px;align-items:center"><canvas id="ecg" width="300" height="68"></canvas><b id="bpm">72 bpm</b></span></div>
+  <div class="stat">Incidents <b id="inc">0</b></div>
+  <div class="stat">Score <b id="sc">0</b></div>
+  <div class="stat">Tijd <b id="tm">0:00</b></div>
+  <button class="hbtn" id="sndBtn" aria-pressed="true">🔊 Geluid</button>
+  <button class="hbtn" id="xrBtn" aria-pressed="false" title="Röntgen: zoek verborgen dingen">☢ Röntgen</button>
+  <button class="hbtn" id="trBtn">🏆 <span id="trN">0</span>/13</button>
+  <button class="hbtn" id="dosBtn">📁 Dossier</button>
+</div>
+<div class="stage">
+  <div class="board" id="board">
+    <canvas id="cv" aria-label="Spelbord: een robotserver met gaatjes waaruit je onderdelen haalt"></canvas>
+    <div class="flash" id="flash"></div>
+    <div class="toast" id="toast"></div>
+    <div class="hint" id="hint">Klik een gloeiend onderdeel, houd ingedrukt en sleep het door de gleuf naar de uitgang ◎</div>
+  </div>
+</div>
+
+<div class="ov on" id="ovStart"><div class="modal">
+  <div class="kicker" style="color:var(--red)">● SOC-ALERT · CASE #KVD-2027 · CRITICAL</div>
+  <h2>Operatie Patiënt Zero</h2>
+  <div class="brief" id="brief"></div>
+  <div class="steps">
+    <div><b>1 · Opereer</b>Klik een gloeiend onderdeel, houd ingedrukt en sleep het door de gleuf naar de uitgang ◎. Raak de koperen rand niet.</div>
+    <div><b>2 · Let op je hartmonitor</b>Hoe dichter bij de rand, hoe sneller het hart. Je pincet bibbert, en hoe langer je vasthoudt, hoe erger.</div>
+    <div><b>3 · Labotest</b>Elk gered onderdeel opent een stuk van mijn portfolio, met een korte test. Slaag je, dan krijg je bonuspunten en trofeeën.</div>
+  </div>
+  <details class="about"><summary>Waarom een operatie?</summary><p>Mijn familie zag me graag dokter worden. Ik koos voor IT, maar helemaal ontsnappen aan de operatiekamer lukte niet: nu opereer ik servers. Deze game is mijn X-Talent-portfolio, verpakt als de operatie die ik dan toch nog uitvoer.</p></details>
+  <p style="color:var(--fg2);font-size:13.5px">Tip: met <b>☢ Röntgen</b> zie je wat er nog verborgen zit in de patiënt.</p>
+  <p class="rot" style="display:none;color:var(--amber);font-size:13.5px">📱 Tip: draai je gsm horizontaal voor een groter speelveld. Op touchscreens zit het pincet net boven je vinger.</p>
+  <div class="row"><button class="btn" id="startBtn">▶ Start operatie</button><button class="btn ghost" id="skipBtn">Bekijk dossier zonder te spelen</button></div>
+  <p id="best" style="color:var(--dim);font-size:12.5px;margin:14px 0 0"></p>
+</div></div>
+
+<div class="ov" id="ovPiece"><div class="modal" id="pieceBody"></div></div>
+<div class="ov" id="ovDossier"><div class="modal"><div class="kicker">DOSSIER</div><h2>Patiëntendossier</h2><p style="color:var(--fg2)">Alle onderdelen van mijn portfolio. Klik er een open.</p><div class="dossier" id="dosList"></div><div class="row"><button class="btn ghost" data-close>Sluiten</button></div></div></div>
+<div class="ov" id="ovEnd"><div class="modal" id="endBody"></div></div>
+<div class="ov" id="ovTroph"><div class="modal"><div class="kicker">TROFEEËN</div><h2>Trofeeënkast</h2><div class="trophies" id="trList"></div><div class="row"><button class="btn ghost" data-close>Sluiten</button></div></div></div>
+<div class="ach" id="achToast"></div>
+
+<script src="js/content.js"></script>
+<script src="js/labs.js"></script>
+<script src="js/game.js"></script>
+<script src="js/features.js"></script>
+</body>
+</html>
