@@ -1,5 +1,5 @@
-/* Hartmonitor, röntgenmodus, labotests, trofeeën, ontslagbrief en intro. */
-/* ===================== v2: hartmonitor, röntgen, labotests, trofeeën ===================== */
+/* Hartmonitor, röntgenmodus, labotests, certificaten, ontslagbrief en intro. */
+/* ===================== v2: hartmonitor, röntgen, labotests, certificaten ===================== */
 const ecg=document.getElementById("ecg"), ex=ecg.getContext("2d");
 const ecgBuf=new Array(150).fill(0); let beatPhase=0, ecgAcc=0;
 function heartShape(ph){ // ph 0..1 binnen één slag
@@ -49,15 +49,15 @@ function openEgg(i){
 }
 $("#xrBtn").onclick=()=>{ st.xray=!st.xray; $("#xrBtn").classList.toggle("on",st.xray); $("#xrBtn").setAttribute("aria-pressed",st.xray); beep(st.xray?300:200,.12,"sine",.08); };
 
-/* ---------- trofeeën ---------- */
+/* ---------- certificaten ---------- */
 function unlock(k){
   if(st.ach.has(k)||!ACH[k]) return; st.ach.add(k);
   $("#trN").textContent=st.ach.size;
-  const el=$("#achToast"); el.innerHTML=`<small>🏆 TROFEE ONTGRENDELD</small><b>${ACH[k].t}</b><div style="color:var(--fg2);font-size:13px">${ACH[k].d}</div>`;
+  const el=$("#achToast"); el.innerHTML=`<small>🎓 CERTIFICAAT BEHAALD</small><b>${ACH[k].t}</b><div style="color:var(--fg2);font-size:13px">${ACH[k].d}</div>`;
   el.classList.add("on"); clearTimeout(unlock.tm); unlock.tm=setTimeout(()=>el.classList.remove("on"),2600);
   setTimeout(()=>{beep(784,.1,"sine",.1); setTimeout(()=>beep(1046,.18,"sine",.1),100);},120);
 }
-function renderTrophies(){ $("#trList").innerHTML=Object.entries(ACH).map(([k,a])=>`<div class="${st.ach.has(k)?"got":""}"><b>${st.ach.has(k)?"🏆":"🔒"} ${a.t}</b>${a.d}</div>`).join(""); }
+function renderTrophies(){ $("#trList").innerHTML=Object.entries(ACH).map(([k,a])=>`<div class="${st.ach.has(k)?"got":""}"><b>${st.ach.has(k)?"🎓":"🔒"} ${a.t}</b>${a.d}</div>`).join(""); }
 $("#trBtn").onclick=()=>{ renderTrophies(); show("#ovTroph"); };
 
 /* ---------- score ---------- */
@@ -141,8 +141,8 @@ function finish(){
       <b>Diagnose en verder verloop</b>${ENDING}
       <div class="stamp">ONTSLAGEN · ${score} PUNTEN</div>
     </div>
-    <p style="color:var(--fg2);margin:12px 0 0">${rank(st.inc)} · ${st.ach.size}/${Object.keys(ACH).length} trofeeën${isBest?" · nieuw record op dit toestel!":` · record: ${best.score}`}</p>
-    <div class="row"><button class="btn" id="again">↻ Nieuwe operatie</button><button class="btn ghost" id="toTr">🏆 Trofeeën</button><button class="btn ghost" id="toDos">Dossier</button></div>`;
+    <p style="color:var(--fg2);margin:12px 0 0">${rank(st.inc)} · ${st.ach.size}/${Object.keys(ACH).length} certificaten${isBest?" · nieuw record op dit toestel!":` · record: ${best.score}`}</p>
+    <div class="row"><button class="btn" id="again">↻ Nieuwe operatie</button><button class="btn ghost" id="toTr">🎓 Certificaten</button><button class="btn ghost" id="toDos">Dossier</button></div>`;
   show("#ovEnd");
   $("#again").onclick=()=>{ hide("#ovEnd"); start(); };
   $("#toTr").onclick=()=>{ hide("#ovEnd"); renderTrophies(); show("#ovTroph"); };

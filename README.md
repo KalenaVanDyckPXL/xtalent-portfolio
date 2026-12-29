@@ -15,7 +15,7 @@ Een gehackte cloudserver ligt op de operatietafel. Als security-chirurg haal je 
 - **Incidenten:** raak je de rand, dan gaat het alarm af en verschijnt een van mijn werkpunten.
 - **Labotests:** negen minitests die aansluiten bij mijn activiteiten (een Fibonacci-cipher, phishing herkennen, least privilege, een mini-CIS-audit, …).
 - **Röntgenmodus:** verborgen easter eggs.
-- **Trofeeën en score,** met een ontslagbrief als eindscherm.
+- **Certificaten en score,** met een ontslagbrief als eindscherm.
 - **Dossiermodus:** alle inhoud lezen zonder te spelen.
 - Werkt met muis en touch, op desktop en gsm.
 
@@ -25,9 +25,9 @@ Een gehackte cloudserver ligt op de operatietafel. Als security-chirurg haal je 
 index.html        pagina en schermen
 css/style.css     opmaak
 js/content.js     inhoud: activiteiten, werkpunten, eindreflectie
-js/labs.js        labotests, easter eggs en trofeeën
+js/labs.js        labotests, easter eggs en certificaten
 js/game.js        spelmotor: canvas, pincet, botsingsdetectie, geluid
-js/features.js    hartmonitor, röntgen, labotests, trofeeën, ontslagbrief
+js/features.js    hartmonitor, röntgen, labotests, certificaten, ontslagbrief
 ```
 
 ## Lokaal draaien

@@ -1,4 +1,4 @@
-/* Labotests, easter eggs (röntgen) en trofeeën. */
+/* Labotests, easter eggs (röntgen) en certificaten. */
 /* ---------- LABOTESTS: één per onderdeel (type: choice | text | multi | passfail | order) ---------- */
 const LABS = {
  cscbe: {type:"text", title:"Labotest: ontcijfer het begin van de flag",
@@ -52,7 +52,7 @@ const EGGS = [
  {x:300, y:225, title:"🔌 Eén ding wist ik zeker…", body:"Ik begon als toekomstige ontwikkelaar en koos voor SNB. Maar één ding wist ik zeker: het netwerkstukje is het niet."},
 ];
 
-/* ---------- TROFEEËN ---------- */
+/* ---------- CERTIFICATEN ---------- */
 const ACH = {
  first:{t:"Eerste incisie", d:"Je eerste onderdeel veilig verwijderd."},
  crypto:{t:"Cryptograaf", d:"De Fibonacci-flag ontcijferd."},
