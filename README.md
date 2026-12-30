@@ -6,7 +6,7 @@ Een gehackte cloudserver ligt op de operatietafel. Als security-chirurg haal je 
 
 **Waarom een operatie?** Mijn familie zag me graag dokter worden. Ik koos voor IT, maar helemaal ontsnappen aan de operatiekamer lukte niet: nu opereer ik servers.
 
-▶ **Spelen:** https://kalenavandyckpxl.github.io/xtalent-portfolio/
+▶ **Spelen:** https://kalenavandyckpxl.github.io/<repo-naam>/
 
 ## Features
 
