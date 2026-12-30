@@ -122,7 +122,7 @@ function openPiece(p,fresh){
 
 /* ---------- einde: ontslagbrief ---------- */
 function finish(){
-  st.playing=false; const secs=Math.round(st.tElapsed);
+  st.playing=false; st.ended=true; const secs=Math.round(st.tElapsed);
   if(st.inc===0) unlock('steady'); if(secs<180) unlock('speed'); if(st.inc>=5) unlock('comeback');
   const score=calcScore(); let best=getBest(); const isBest=!best||score>best.score;
   if(isBest){ try{ localStorage.setItem("kvd-best",JSON.stringify({score,inc:st.inc,secs})); }catch(e){} best={score}; }
@@ -150,7 +150,7 @@ function finish(){
 }
 function start(){
   PIECES.forEach(p=>{p.done=false;p.x=p.cav[0];p.y=p.cav[1];});
-  Object.assign(st,{playing:true,held:null,inc:0,t0:performance.now(),tElapsed:0,cool:0,nose:0,incIdx:0,xray:false,eggs:new Set(),labs:new Set(),ach:new Set()});
+  Object.assign(st,{playing:true,ended:false,held:null,inc:0,t0:performance.now(),tElapsed:0,cool:0,nose:0,incIdx:0,xray:false,eggs:new Set(),labs:new Set(),ach:new Set()});
   $("#xrBtn").classList.remove("on"); $("#trN").textContent=0;
   $("#inc").textContent=0; updateHP(); updateScore(); $("#hint").style.opacity=1; hide("#ovStart");
   try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); }catch(e){}
@@ -169,4 +169,12 @@ setInterval(()=>{ if(st.playing) updateScore(); },1000);
     if(j>=L.length){ out+="\n"; i++; j=0; } el.innerHTML=out+'<span style="color:var(--accent)">▌</span>'; setTimeout(tick, j===0?260:22); })();
 })();
 const b0=getBest(); if(b0) $("#best").textContent=`Record op dit toestel: ${b0.score} punten (${b0.inc} incidents).`;
+/* ---------- geen leeg scherm meer: sluit je het laatste venster buiten een operatie, dan komt het eind- of startscherm terug ---------- */
+const allOv=[...document.querySelectorAll(".ov")];
+const keepScreen=new MutationObserver(()=>{
+  if(st.playing || allOv.some(o=>o.classList.contains("on"))) return;
+  show(st.ended ? "#ovEnd" : "#ovStart");
+});
+allOv.forEach(o=>keepScreen.observe(o,{attributes:true,attributeFilter:["class"]}));
+
 resize(); renderDossier(); requestAnimationFrame(frame);
